@@ -5,12 +5,21 @@ from backend.database.database import SessionLocal
 from backend.models.demand import Demand
 from backend.schemas.demand import DemandCreate, DemandResponse
 
+from backend.services.priority import calculate_priority
+
 router = APIRouter(prefix="/demands", tags=["Demands"])
 
 
 @router.post("/", response_model=DemandResponse)
 def create_demand(demand: DemandCreate):
     db: Session = SessionLocal()
+
+    
+    priority = calculate_priority(
+        resource_type=demand.resource_type,
+        urgency=demand.urgency,
+        people_affected=demand.people_affected
+    )
 
     new_demand = Demand(
         resource_type=demand.resource_type,
@@ -21,6 +30,7 @@ def create_demand(demand: DemandCreate):
         latitude=demand.latitude,
         longitude=demand.longitude,
         description=demand.description,
+        priority_score=priority
     )
 
     db.add(new_demand)
