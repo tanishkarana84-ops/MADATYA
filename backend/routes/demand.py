@@ -16,9 +16,9 @@ def create_demand(demand: DemandCreate):
 
     
     priority = calculate_priority(
-        resource_type=demand.resource_type,
-        urgency=demand.urgency,
-        people_affected=demand.people_affected
+        demand.resource_type,
+        demand.urgency,
+        demand.people_affected,
     )
 
     new_demand = Demand(
