@@ -1,1 +1,1 @@
-# RAHAT---Disaster-Relief-Platform
+# MADATYA---Disaster-Relief-Platform
