@@ -1,1 +1,1 @@
-# MADATYA---Disaster-Relief-Platform
+# MADATYA---AI-Powered Disaster Relief Coordination Platform
